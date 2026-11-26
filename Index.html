@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شرطة سيرفر Madera | دليل الفصيل والأنظمة</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-soft: rgba(47, 129, 247, 0.14);
+      --warn: #d29922;
+      --warn-soft: rgba(210, 153, 34, 0.14);
+      --danger: #f85149;
+      --danger-soft: rgba(248, 81, 73, 0.14);
+      --ok: #3fb950;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 56px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 17, 23, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 58px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .hero {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #79c0ff;
+      background: var(--accent-soft);
+      border: 1px solid rgba(47, 129, 247, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+    }
+
+    .sec-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #79c0ff;
+    }
+
+    .step-card h3 {
+      font-size: 0.98rem;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .img-frame {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b0e13;
+      cursor: zoom-in;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .img-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sub-group-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      color: #79c0ff;
+    }
+
+    .copy-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .copy-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 81, 73, 0.45);
+      color: #ffa198;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .channel-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .channel-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .channel-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .template-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+      white-space: pre-line;
+      margin-top: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .laws-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .law-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
+
+    .law-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .law-title {
+      font-weight: 700;
+      color: #79c0ff;
+      font-size: 0.94rem;
+    }
+
+    .law-punish {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e3b341;
+    }
+
+    ul, ol {
+      padding-right: 20px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      max-width: 920px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .modal-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 70;
+      background: var(--surface-2);
+      border: 1px solid var(--ok);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>شرطة سيرفر Madera</span>
+      </div>
+      <nav>
+        <a href="#micro">مايكرو الشرطة</a>
+        <a href="#forum">فورم الفصائل</a>
+        <a href="#promotion">نموذج الترقية</a>
+        <a href="#laws">القوانين الداخلية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="tag">سيرفر Madera • فصيل الشرطة</span>
+      <h1>نظام وتعليمات شرطة سيرفر Madera</h1>
+      <p class="muted">مرجع كامل لآلية وضع مايكرو الشرطة عبر خطوات الفورم والثريدز، وعبارات المايكرو والمخالفات الجاهزة للنسخ، ورابط فورم الفصائل وشرح الخانات، ونموذج الترقية، والقوانين الداخلية الملزمة.</p>
+    </section>
+
+    <!-- أولاً: شرح كيفية وضع مايكرو الشرطة وفق الصور 1 2 3 4 + عبارات المايكرو والمخالفات -->
+    <section id="micro">
+      <div class="sec-head">
+        <h2>أولاً: شرح كيفية وضع مايكرو الشرطة والمايكرو الجاهز للنسخ</h2>
+        <span class="sec-sub">الخطوات 1 - 4 + نسخ فوري للمايكرو والمخالفات</span>
+      </div>
+
+      <div class="card">
+        <p style="font-size: 0.92rem; margin-bottom: 12px;">
+          للوصول إلى الأوامر والغرف المعتمدة داخل سيرفر الفصائل، اتبع الخطوات الموضحة في الصور الأربع المرفقة:
+        </p>
+
+        <div class="grid-2">
+          <div class="step-card">
+            <div class="step-label">الصورة 1 • دليل استخدام فورم الشرطة</div>
+            <h3>التعرف على أقسام الفورم المرجعية</h3>
+            <p>مراجعة أقسام الفورم الثمانية المعتمدة داخل سيرفر الفصائل (معلومات الشرطة، فرقة الدوريات PAT، معلومات الاعتقال وكاميرا الصدر، طلبات الترقية، فرقة السوات SWAT، فرقة القوات الخاصة SSF، فرقة الإعلام والفعاليات MEF، والطلبات الرسمية).</p>
+            <div class="img-frame" onclick="openModal('1000005008.jpg', 'الصورة 1: دليل استخدام فورم الشرطة داخل سيرفر الفصائل')">
+              <img src="1000005008.jpg" alt="الصورة 1: دليل استخدام فورم الشرطة" />
+            </div>
+            <div class="img-caption">ملف الصورة: 1000005008.jpg</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-label">الصورة 2 • الخطوة 1</div>
+            <h3>فتح قناة معلومات-الشرطة لفتح الأوامر المعتمدة</h3>
+            <p>اضغط على قناة <strong># | معلومات-الشرطة</strong> ضمن <strong>شرطة | Madera</strong> لفتح الأوامر المعتمدة. تنبيه: تأكد من أنك في شرطة Madera للوصول السريع إلى التعليمات المطلوبة.</p>
+            <div class="img-frame" onclick="openModal('1000005009.jpg', 'الصورة 2: الخطوة 1 - الضغط على قناة معلومات-الشرطة')">
+              <img src="1000005009.jpg" alt="الصورة 2: الخطوة 1" />
+            </div>
+            <div class="img-caption">ملف الصورة: 1000005009.jpg</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-label">الصورة 3 • الخطوة 2</div>
+            <h3>الضغط على خيار ترند / Threads (ثريدز)</h3>
+            <p>اضغط على خيار <strong>"ترند" / 'Threads' (ثريدز)</strong>. تنبيه: في حال لم تظهر لك الغرف فوراً، استمر في الضغط المطول على <strong>'معلومات-الشرطة'</strong> لتظهر لك القائمة المتاحة.</p>
+            <div class="img-frame" onclick="openModal('1000005010.jpg', 'الصورة 3: الخطوة 2 - الضغط على خيار Threads')">
+              <img src="1000005010.jpg" alt="الصورة 3: الخطوة 2" />
+            </div>
+            <div class="img-caption">ملف الصورة: 1000005010.jpg</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-label">الصورة 4 • الخطوة 3</div>
+            <h3>اختيار الخانة المناسبة داخل الفصيل</h3>
+            <p>هذه هي الخانات التي سوف تظهر معك والتي توجد فيها كل ما تحتاج داخل الفصيل. تنبيه: يمكنك التمرير للأسفل لرؤية بقية الأقسام والفرق المتاحة مثل التدريب، الطلبات، والدوريات.</p>
+            <div class="img-frame" onclick="openModal('1000005011.jpg', 'الصورة 4: الخطوة 3 - الخانات والثريدز داخل الفصيل')">
+              <img src="1000005011.jpg" alt="الصورة 4: الخطوة 3" />
+            </div>
+            <div class="img-caption">ملف الصورة: 1000005011.jpg</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" type="button" onclick="setMacroFilter('all', this)">الكل</button>
+          <button class="filter-btn" type="button" onclick="setMacroFilter('micro', this)">عبارات المايكرو (1 - 10)</button>
+          <button class="filter-btn" type="button" onclick="setMacroFilter('criminal', this)">المخالفات الجنائية</button>
+          <button class="filter-btn" type="button" onclick="setMacroFilter('violation', this)">المخالفات الانتهاك</button>
+          <button class="filter-btn" type="button" onclick="setMacroFilter('misdemeanor', this)">المخالفات الجنحة</button>
+        </div>
+
+        <div id="macroContainer"></div>
+      </div>
+    </section>
+
+    <!-- ثانياً: رابط فورم الفصائل + شرحه في ثلاث خطوات + شرح كل خانة -->
+    <section id="forum">
+      <div class="sec-head">
+        <h2>فورم الفصائل وشرح استخدامه</h2>
+        <span class="sec-sub">الرابط + 3 خطوات + شرح كل خانة</span>
+      </div>
+
+      <div class="card">
+        <div class="link-box">
+          <div>
+            <strong>رابط فورم الفصائل:</strong>
+            <div class="muted" style="font-size: 0.9rem;">https://discord.gg/wD62F5yrX</div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="btn btn-primary" href="https://discord.gg/wD62F5yrX" target="_blank" rel="noopener noreferrer">دخول فورم الفصائل</a>
+            <button class="btn" type="button" onclick="copyText('https://discord.gg/wD62F5yrX', 'تم نسخ رابط الفورم')">نسخ الرابط</button>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 6px;">دليل استخدام الفورم في ثلاث خطوات</h3>
+        <ol style="margin-bottom: 16px;">
+          <li><strong>الخطوة 1:</strong> اضغط على قناة <strong>معلومات-الشرطة</strong> داخل <strong>شرطة | Madera</strong> لفتح الأوامر المعتمدة (وتأكد من أنك في شرطة Madera للوصول السريع إلى التعليمات المطلوبة).</li>
+          <li><strong>الخطوة 2:</strong> اضغط على خيار <strong>"ترند" / 'Threads' (ثريدز)</strong>؛ وإذا لم تظهر الغرف فوراً، استمر في الضغط المطول على <strong>'معلومات-الشرطة'</strong> لتظهر لك القائمة المتاحة.</li>
+          <li><strong>الخطوة 3:</strong> ستظهر معك الخانات التي توجد فيها كل ما تحتاج داخل الفصيل، ويمكنك التمرير للأسفل لرؤية بقية الأقسام والفرق المتاحة مثل التدريب، الطلبات، والدوريات.</li>
+        </ol>
+
+        <h3 style="font-size: 1rem; margin-bottom: 8px;">شرح كل خانة في دليل استخدام الفورم داخل سيرفر الفصائل</h3>
+        <div class="grid-4">
+          <div class="channel-card">
+            <div class="channel-title">1. معلومات الشرطة (الإعلانات والمتطلبات)</div>
+            <div class="channel-desc">تجد هنا كافة الإعلانات الهامة، شروط الترقية لكل رتبة، لوحة الشرف، ومكافآت الضباط.</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">2. فرقة الدوريات (PAT)</div>
+            <div class="channel-desc">مخصص للرتب 2، 3، و4 لرفع تقارير مهام الدوريات (مثل تأمين المشفى).</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">3. معلومات الاعتقال وكاميرا الصدر</div>
+            <div class="channel-desc">أي عملية قبض أو اعتقال يجب توثيقها هنا مع تسجيل كاميرا الصدر.</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">4. طلبات الترقية</div>
+            <div class="channel-desc">بعد إتمام جميع مهام رتبتك، قدّم طلب الترقية عبر إرفاق روابط المهام المنجزة.</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">5. فرقة السوات (SWAT)</div>
+            <div class="channel-desc">قسم خاص للرتبة 5 و6 لرفع المهام والتقارير الميدانية.</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">6. فرقة القوات الخاصة (SSF)</div>
+            <div class="channel-desc">مخصص للرتبة 7 و8 ونشر التدريبات الخاصة.</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">7. فرقة الإعلام والفعاليات (MEF)</div>
+            <div class="channel-desc">توثيق الفعاليات والأنشطة والمقاطع الإعلامية الخاصة بالفرقة.</div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-title">8. الطلبات الرسمية (الاستقالة + إجازة + تبرير غياب)</div>
+            <div class="channel-desc">لتقديم الطلبات الإدارية الرسمية مثل: تبرير الغياب، طلب الإجازة، أو الاستقالة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ثالثاً: خانة توضح نموذج الترقية -->
+    <section id="promotion">
+      <div class="sec-head">
+        <h2>نموذج الترقية</h2>
+        <span class="sec-sub">آلية التقديم والضوابط</span>
+      </div>
+
+      <div class="card">
+        <ul>
+          <li>يتم تقديم طلب الترقية في خانة <strong>طلبات الترقية</strong> بعد إتمام جميع مهام الرتبة الحالية عبر إرفاق روابط المهام المنجزة.</li>
+          <li>ترتبط شروط الترقية لكل رتبة بما هو معتمد في <strong>معلومات الشرطة (الإعلانات والمتطلبات)</strong>، مع التزام الرتب من 9 إلى 11 بالتقارير الأسبوعية وأداء المهام.</li>
+        </ul>
+
+        <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <strong>قالب نموذج الترقية للنسخ والتعبئة:</strong>
+          <button class="btn" type="button" onclick="copyPromoTemplate()">نسخ نموذج الترقية</button>
+        </div>
+        <div id="promoTemplate" class="template-box">الاسم والرتبة الحالية:
+الرتبة المطلوبة:
+إتمام جميع مهام الرتبة الحالية: نعم
+روابط المهام المنجزة:</div>
+      </div>
+    </section>
+
+    <!-- رابعاً: القوانين الداخلية لجماعة الشرطة -->
+    <section id="laws">
+      <div class="sec-head">
+        <h2>القوانين الداخلية لجماعة الشرطة</h2>
+        <span class="sec-sub">جميع القوانين (1 - 22) + قرارات الرتبة 11 + قوانين الإجازة</span>
+      </div>
+
+      <div class="alert-danger">
+        *** تنويه هام جميع القوانين المذكورة ادناه ملزمة لكافة افراد الفصيل ويعتبر الجهل بها غير مقبول ويتحمل العضو كامل المسؤولية عند مخالفتها***
+      </div>
+
+      <input
+        id="lawSearch"
+        class="search-input"
+        type="text"
+        placeholder="ابحث برقم القانون أو كلمة مفتاحية..."
+        oninput="filterLaws()"
+      />
+
+      <div id="lawsList" class="laws-list"></div>
+
+      <div class="card" style="margin-top: 14px;">
+        <h3 style="font-size: 1rem; margin-bottom: 6px;">قالقانون رقم 21: قرارات خاصة برتبة (11) مشرفين الفصيل</h3>
+        <ol>
+          <li><strong>إدارة المهام:</strong> يتولى المشرفون مسؤولية توزيع المهام وتنسيق الأوقات والجداول بدقة بين الأعضاء و تلبيس البدل اثناء المقابلات.</li
